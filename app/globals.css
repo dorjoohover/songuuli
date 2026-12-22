@@ -38,3 +38,4 @@ details ol{padding-left:20px;margin:0}
 details li{margin-bottom:10px}
 details li b{display:block}
 @media print{header,.bar,details{display:none}.cups{gap:20px}.mug{break-inside:avoid}}
+.admin{display:grid;gap:24px;justify-items:start}
