@@ -1,5 +1,5 @@
 import { createHash } from 'node:crypto';
-import { PEOPLE, isOpen, revealLabel } from '../lib/people.js';
+import { PEOPLE } from '../lib/people.js';
 import { summarize } from '../lib/logic.js';
 import { load } from '../lib/store.js';
 import Form from './Form.js';
@@ -26,16 +26,16 @@ const Header = ({ title = 'Оны шилдэг 2026', children }) => (
 
 export default async function Page({ searchParams }) {
   const { t } = await searchParams;
-  const subs = await load(), s = summarize(subs, names, isOpen());
+  const subs = await load(), s = summarize(subs, names);
 
   if (t) {
     const me = PEOPLE.findIndex(p => p.token === t);
     if (me < 0) return <Header>Энэ линк буруу байна. Илгээсэн хүнээсээ дахин асуугаарай.</Header>;
-    if (s.results) return <Header>Хариултууд нээгдлээ! <a href="/">Үр дүнг харах →</a></Header>;
+    if (s.results) return <Header>Бүгд бөглөж дууслаа! <a href="/">Үр дүнг харах →</a></Header>;
     return (
       <>
         <Header title={`Сайн уу, ${names[me]}!`}>
-          Энэ жилийг дүгнээд найз бүрээ 2 үгээр тодорхойлж, яагаад гэдгээ бичээрэй. Хэн юу бичсэнийг хэн ч мэдэхгүй. Хариултууд {revealLabel}-нд нээгдэх хүртэл дахин орж засаж болно.
+          Энэ жилийг дүгнээд найз бүрээ 2 үгээр тодорхойлж, яагаад гэдгээ бичээрэй. Хэн юу бичсэнийг хэн ч мэдэхгүй. Бүгд бөглөж дуустал дахин орж засаж болно.
         </Header>
         <main><Form token={t} me={me} names={names} mine={subs[me]} progress={`${s.done.length}/${s.total} хүн бөглөсөн`} /></main>
       </>
@@ -44,7 +44,7 @@ export default async function Page({ searchParams }) {
 
   if (!s.results) return (
     <>
-      <Header>{s.done.length}/{s.total} хүн бөглөсөн. Хариултууд {revealLabel}-нд нээгдэнэ.</Header>
+      <Header>{s.done.length}/{s.total} хүн бөглөсөн. Бүгд бөглөсний дараа энд хариултууд гарна.</Header>
       <main><ul className="people">{names.map(n => <li key={n} className={s.done.includes(n) ? 'ok' : ''}>{n}{s.done.includes(n) && ' ✓'}</li>)}</ul></main>
     </>
   );
